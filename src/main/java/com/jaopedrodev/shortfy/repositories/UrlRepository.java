@@ -9,4 +9,6 @@ import com.jaopedrodev.shortfy.models.Url;
 public interface UrlRepository extends JpaRepository<Url, Integer> {
 
     Optional<Url> findByShortUrl(String shortUrl);
+
+    Optional<Url> findByFullUrl(String fullUrl);
 }

@@ -21,6 +21,12 @@ public class UrlService {
     }
 
     public ShortUrlDto saveUrl(FullUrlDto fullUrlDto) {
+        var dbUrl = urlRepository.findByFullUrl(fullUrlDto.fullUrl());
+
+        if (dbUrl.isPresent()) {
+            return urlMapper.toShortUrlDto(dbUrl.get());
+        }
+
         String generatedShortUrl;
 
         while (true) {
@@ -50,7 +56,6 @@ public class UrlService {
 
         for (int i = 0; i < stringLength; i++) {
             int randomNumber = init + (int) (Math.random() * ((last - init) + 1));
-            System.out.println(randomNumber);
             stringBuilder.append((char) (randomNumber >= 90 ? randomNumber + step : randomNumber));
         }
 

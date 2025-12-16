@@ -10,8 +10,6 @@ public class ShortfyApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(ShortfyApplication.class, args);
-
-        UrlService.generateRandomString();
     }
 
 }
