@@ -1,6 +1,12 @@
 package com.jaopedrodev.shortfy.services;
 
+import java.net.URI;
+
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.web.util.UriComponentsBuilder;
 
 import com.jaopedrodev.shortfy.dtos.FullUrlDto;
 import com.jaopedrodev.shortfy.dtos.ShortUrlDto;
@@ -60,5 +66,22 @@ public class UrlService {
         }
 
         return stringBuilder.toString();
+    }
+
+    public ShortUrlDto getShortUrl(ShortUrlDto shortUrlDto) {
+        return urlMapper.toShortUrlDto(urlRepository.findByShortUrl(shortUrlDto.shortUrl()).get());
+    }
+
+    public FullUrlDto getFullUrl(String shortUrl) {
+        return urlMapper.toFullUrlDto(urlRepository.findByShortUrl(shortUrl).get());
+    }
+
+    public ResponseEntity<Void> redirectToUrl(String shortUrl) {
+        Url url = urlRepository.findByShortUrl(shortUrl).get();
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setLocation(URI.create(url.getFullUrl()));
+
+        return new ResponseEntity<>(headers, HttpStatus.FOUND);
     }
 }
